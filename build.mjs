@@ -12,7 +12,7 @@ const { library, scenes, movies, keys } = renderCatalog()
 const first = scenes[0]
 if (!first || !keys.length || keys.length > 100) throw Error('Expected a featured scene and 1–100 video routes')
 
-const images = new Set(['icon.webp', 'inkfall-collection.jpg'])
+const images = new Set(['icon.webp', 'inkfall-collection.jpg', 'curve-collection.jpg'])
 for (const id of [...keys, ...scenes.map(scene => scene.id)]) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) throw Error('Invalid media name')
   images.add(id + '.webp')

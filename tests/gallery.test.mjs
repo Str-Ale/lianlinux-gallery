@@ -54,6 +54,28 @@ test('gallery cards, posters, links and routed videos agree', async () => {
   }
 })
 
+test('Around the bend cards link to the correct gallery releases and files', () => {
+  const html = read('index.html')
+  const repo = 'https://github.com/Str-Ale/lianlinux-gallery/releases'
+  for (const title of ['Omen', 'Pelagia', 'Apogee', 'Papillon', 'Moongate', 'Slipwake']) {
+    const id = title.toLowerCase()
+    const tag = id + '-1'
+    const prefix = `${repo}/download/${tag}/`
+    const start = html.indexOf(`<article id="${id}">`)
+    assert(start >= 0, id)
+    const card = html.slice(start, html.indexOf('</article>', start))
+    assert(card.includes(`href="${repo}/tag/${tag}"`))
+    for (const file of [title + '-HS2.tar.gz', 'Install-' + title + '.sh', title + '-score.flac']) {
+      assert(card.includes(`href="${prefix}${file}"`), file)
+    }
+    for (const [key, file] of [[id, title + '.mp4'], [id + '-rgb', title + '-Stage.mp4']]) {
+      assert(card.includes(`data-play="${key}"`), key)
+      assert.equal(movies[key][2], prefix + file)
+    }
+  }
+  assert(!/Private-Master|-source\.tar\.gz|-View\.html/.test(html))
+})
+
 test('only the catalog can read the bucket, and failures do not get cached', async () => {
   let reads = 0
   const bucket = {head: async () => { reads++; return null }}

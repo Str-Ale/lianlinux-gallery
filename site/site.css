@@ -59,7 +59,21 @@ h1 { font-size: clamp(86px, 7.6vw, 123px); letter-spacing: -.068em; line-height:
 @media (min-width: 761px) {
   .cards.lights { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
-.lights .poster { border: 0; border-radius: 13px; }
+.lights .poster { border-radius: 13px 13px 0 0; }
+.lights h3 { font-size: 1.05rem; padding: 13px 17px; }
+@media (min-width: 1100px) {
+  .cards.lights { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+.curve h3 svg { width: .6em; height: .6em; color: #acafb6; }
+.curve h3 a:hover svg { color: var(--accent); }
+.curve article { scroll-margin-top: 20px; }
+.curve article:target { border-color: var(--accent); }
+.curve .detail p { margin-block: .65em 1.2em; }
+.curve .options { display: flex; gap: 8px 20px; flex-wrap: wrap; margin: auto 0 20px; }
+.curve .theme-files { margin-top: 0; }
+@media (min-width: 761px) and (max-width: 1050px) {
+  .cards.curve { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
 .lights .poster img, dialog video.rgb { aspect-ratio: 16 / 9; }
 .music + .music { margin-top: 16px; }
 #lighting { scroll-margin-top: 30px; }
@@ -71,7 +85,7 @@ h1 { font-size: clamp(86px, 7.6vw, 123px); letter-spacing: -.068em; line-height:
 .hot:hover { color: #130a04; background: #ff965e; border-color: transparent; }
 .scenes[hidden] { display: none; }
 .scenes { position: absolute; bottom: 28px; right: 0; gap: 10px; }
-.scene-name { color: #e5e5e8; font-size: 11px; letter-spacing: .14em; }
+.scene-name { text-shadow: 0 1px 4px black; color: #e5e5e8; font-size: 11px; letter-spacing: .14em; }
 .markers { margin: 0 9px 0 4px; gap: 5px; }
 .markers button { width: 22px; height: 36px; }
 .markers button::before { content: ""; display: block; background-color: #ffffff57; height: 3px; border-radius: 3px; }
@@ -125,7 +139,7 @@ body:has(dialog[open]) { overflow: hidden; }
 dialog { width: min(1100px,94vw); background: #111215; border: 1px solid #383940; border-radius: 15px; padding: 0; }
 dialog::backdrop { background: #000d; backdrop-filter: blur(9px); }
 dialog h2 { font-size: 25px; }
-dialog video { max-height: 65vh; aspect-ratio: 2.118; background: #000; }
+dialog video { max-height: 65vh; aspect-ratio: auto 2.118; object-fit: contain; background: #000; }
 .player-bar { gap: 14px; padding: 15px 22px; }
 .player-bar .get, dialog button { flex: none; }
 @media (max-width: 980px) {
@@ -197,8 +211,15 @@ dialog video { max-height: 65vh; aspect-ratio: 2.118; background: #000; }
 .mono .sky::after { background: linear-gradient(90deg,#060708 0%,#000 26%,rgba(0,0,0,.79) 33%,transparent 52%),linear-gradient(0deg,#000 0%,transparent 18%); }
 .mono h1 { font-size: clamp(54px,6.2vw,114px); }
 .mono .copy { max-width: 41%; }
-.mono .scene-name { text-shadow: 0 1px 4px black; }
-.markers button { width: 17px; }
+.markers button { width: clamp(10px, 1.15vw, 17px); }
+@media (min-width: 761px) and (max-width: 980px) {
+  .hero h1 { font-size: clamp(55px, 7vw, 68px); }
+  .scenes { bottom: 12px; }
+}
+@media (max-width: 760px) {
+  #lighting { flex-wrap: wrap; gap: 10px; }
+  .hero:not(.mono):not(.scarlet) h1 { font-size: clamp(47px, 14.4vw, 88px); }
+}
 .collection { scroll-margin-top: 22px; margin-bottom: 54px; }
 .collection .section-title { margin-bottom: 10px; }
 .mono-intro { color: #b8bbc0; font-size: .96rem; margin-bottom: 25px; }

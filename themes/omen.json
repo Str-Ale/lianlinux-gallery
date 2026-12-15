@@ -1,0 +1,39 @@
+{
+  "order": 1,
+  "repo": "lianlinux-gallery",
+  "tag": "omen-1",
+  "seconds": 48,
+  "cards": [
+    {
+      "title": "Omen",
+      "description": "A hooked crown surfaces in white rain. Follow the red threads as they run down the glass.",
+      "alt": "Thin crimson hooks form a broken crown between streaks of white rain.",
+      "playLabel": "Play Omen with sound",
+      "preview": {
+        "id": "omen",
+        "file": "Omen.mp4",
+        "caption": "Original score",
+        "label": "Full film"
+      },
+      "lighting": {
+        "id": "omen-rgb",
+        "file": "Omen-Stage.mp4",
+        "caption": "Curve and lighting simulation · Sound",
+        "label": "Lighting video",
+        "playLabel": "Play the Omen lighting simulation",
+        "alt": "Silver fans frame a dark red mark on the bend."
+      },
+      "hero": {
+        "mono": true,
+        "format": "Original score · Curve edition",
+        "lines": [
+          "White rain draws a crown in red.",
+          "Watch it bleed back into the glass."
+        ]
+      },
+      "pack": "Omen-HS2.tar.gz",
+      "installer": "Install-Omen.sh",
+      "soundtrack": "Omen-score.flac"
+    }
+  ]
+}

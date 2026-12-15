@@ -1,0 +1,38 @@
+{
+  "order": 2,
+  "repo": "lianlinux-gallery",
+  "tag": "pelagia-1",
+  "seconds": 48,
+  "cards": [
+    {
+      "title": "Pelagia",
+      "description": "Mantas and their calves glide over a reef. Watch the glass floor as the jellyfish drift past.",
+      "alt": "A manta and its calf pass a violet reef framed by brass rails.",
+      "playLabel": "Play Pelagia with sound",
+      "preview": {
+        "id": "pelagia",
+        "file": "Pelagia.mp4",
+        "caption": "Original score",
+        "label": "Full film"
+      },
+      "lighting": {
+        "id": "pelagia-rgb",
+        "file": "Pelagia-Stage.mp4",
+        "caption": "Curve and lighting simulation · Sound",
+        "label": "Lighting video",
+        "playLabel": "Play the Pelagia lighting simulation",
+        "alt": "Violet light from an aquarium spreads across the ring and fan banks."
+      },
+      "hero": {
+        "format": "Original score · Curve edition",
+        "lines": [
+          "Follow a manta across the reef.",
+          "Daylight fades. The water glows."
+        ]
+      },
+      "pack": "Pelagia-HS2.tar.gz",
+      "installer": "Install-Pelagia.sh",
+      "soundtrack": "Pelagia-score.flac"
+    }
+  ]
+}

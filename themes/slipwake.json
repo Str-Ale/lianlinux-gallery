@@ -1,0 +1,39 @@
+{
+  "order": 6,
+  "repo": "lianlinux-gallery",
+  "tag": "slipwake-1",
+  "seconds": 48,
+  "flashes": true,
+  "cards": [
+    {
+      "title": "Slipwake",
+      "description": "A solar racer slips past the hangar doors. The engines ignite at 34 seconds with a sudden change in brightness.",
+      "alt": "A gold solar racer flies out of a hangar toward the right.",
+      "playLabel": "Play Slipwake with sound",
+      "preview": {
+        "id": "slipwake",
+        "file": "Slipwake.mp4",
+        "caption": "Original score",
+        "label": "Full film"
+      },
+      "lighting": {
+        "id": "slipwake-rgb",
+        "file": "Slipwake-Stage.mp4",
+        "caption": "Curve and lighting simulation · Sound",
+        "label": "Lighting video",
+        "playLabel": "Play the Slipwake lighting simulation",
+        "alt": "The simulated ring and fans light up as a solar racer leaves the hangar."
+      },
+      "hero": {
+        "format": "Original score · Curve edition",
+        "lines": [
+          "A racer noses past the nearest brace.",
+          "Watch its wing skim the ceiling."
+        ]
+      },
+      "pack": "Slipwake-HS2.tar.gz",
+      "installer": "Install-Slipwake.sh",
+      "soundtrack": "Slipwake-score.flac"
+    }
+  ]
+}

@@ -65,10 +65,17 @@ function collectionCard(release, card) {
   const options = []
   if (lighting) options.push(`<a ${player(lighting.id)}>${icon('play')}Lighting preview</a>`)
   if (alternate) options.push(`<a ${player(alternate.id)}>${html(alternate.action)}</a>`)
-  return `<article>
+  if (card.soundtrack) {
+    options.push(`<a href="${release.download(card.soundtrack)}" aria-label="Download ${html(title)} score as FLAC">${icon('audio')}Score</a>`)
+  }
+  const standalone = !release.collection
+  const name = standalone
+    ? `<a href="${release.url}" aria-label="${html(title)} release and all downloads">${html(title)} ${icon('external')}</a>`
+    : html(title)
+  return `<article${standalone ? ` id="${preview.id}"` : ''}>
   ${poster(preview.id, card, 1600, 756)}
   <div class="detail">
-    <h3>${html(title)}</h3>
+    <h3>${name}</h3>
     <p>${html(card.description)}</p>
     <div class="options">${options.join('\n')}</div>
     <div class="theme-files">
@@ -148,6 +155,7 @@ export function renderCatalog() {
 
   const movies = {}
   const scenes = []
+  const curve = []
   const collections = []
   const cards = []
   const lights = []
@@ -171,10 +179,11 @@ export function renderCatalog() {
       if (release.flashes) flashes.push(html(card.title))
       if (card.score) scores.push(music(release, card, movies[play][2]))
       if (!release.collection) {
-        cards.push(themeCard(release, card))
+        if (card.pack) curve.push(collectionCard(release, card))
+        else cards.push(themeCard(release, card))
         if (card.lighting) {
           const { id } = card.lighting
-          lights.push(`<article id="${id}">\n${poster(id, card.lighting, 960, 540)}\n</article>`)
+          lights.push(`<article id="${id}">\n${poster(id, card.lighting, 960, 540)}\n<h3>${html(card.title)}</h3>\n</article>`)
         }
       }
     }
@@ -185,7 +194,19 @@ export function renderCatalog() {
   const titles = new Intl.ListFormat('en').format(flashes)
   const warning = titles ? ` ${titles} ${flashes.length === 1 ? 'contains' : 'contain'} flashes.` : ''
   const tracks = releases.find(release => release.includesTracks)
-  const library = `${collections.join('\n')}
+  const showcase = curve.length ? `<section class="collection" id="curve" aria-labelledby="curve-title">
+  <div class="section-title">
+    <h2 id="curve-title">Around the bend</h2>
+    <a href="https://github.com/Str-Ale/lianlinux-gallery/releases">All releases ${icon('external')}</a>
+  </div>
+  <p class="mono-intro">Select a film to watch with sound. Choose Lighting preview to see it on the curved panel with matching fans.</p>
+  <div class="cards curve">
+    ${curve.join('\n')}
+  </div>
+  <p class="note">Each 48-second loop includes optional lighting. Save the theme pack and installer together. Open a title for installation steps, wallpapers and the original film. <a href="https://github.com/Str-Ale/lianlinux-gallery/blob/main/MEDIA-TERMS.md">Media terms</a></p>
+</section>` : ''
+  const library = `${showcase}
+${collections.join('\n')}
 <div class="section-title">
   <h2 id="library-title">More OLED themes</h2>
   <a href="#install">${icon('book')}Installation guide</a>
@@ -197,12 +218,12 @@ export function renderCatalog() {
   ${terms} · Personal use, local edits and noncommercial videos of your setup are welcome. Ask before rehosting, redistributing or using the media commercially. Counterflow keeps its <a href="${fork}LICENSE">MIT license</a>.</p>
 <div class="section-title" id="lighting">
   <h2>Theme lighting</h2>
-  ${tracks ? `<a href="${tracks.url}">Get RGB tracks ${icon('external')}</a>` : ''}
+  ${tracks ? `<a href="${tracks.url}">Scarlet Oath &amp; Sundiver tracks ${icon('external')}</a>` : ''}
 </div>
 <div class="cards lights">
   ${lights.join('\n')}
 </div>
-<p class="note">The ring follows each transition. Wired SL-Infinity fans change at scene boundaries.<br>
+<p class="note">The ring follows each transition. Wired SL-Infinity fans change at scene boundaries. Find the Inkfall lighting previews <a href="#inkfall">with the collection</a>.<br>
   The editable RGB tracks are <a href="${fork}LICENSE">MIT-licensed</a>. Our films, lighting previews, artwork and music follow the <a href="${fork}MEDIA-TERMS.md">media terms</a>.</p>
 ${scores.join('\n')}`
   return { library, scenes, movies, keys: Object.keys(movies) }

@@ -1,0 +1,38 @@
+{
+  "order": 4,
+  "repo": "lianlinux-gallery",
+  "tag": "papillon-1",
+  "seconds": 48,
+  "cards": [
+    {
+      "title": "Papillon",
+      "description": "Two butterflies trade walls in a gilded room. Their shadows give away the depth of the corner.",
+      "alt": "A blue butterfly and a gold butterfly against the moon in a gilded room.",
+      "playLabel": "Play Papillon with sound",
+      "preview": {
+        "id": "papillon",
+        "file": "Papillon.mp4",
+        "caption": "Original score",
+        "label": "Full film"
+      },
+      "lighting": {
+        "id": "papillon-rgb",
+        "file": "Papillon-Stage.mp4",
+        "caption": "Curve and lighting simulation · Sound",
+        "label": "Lighting video",
+        "playLabel": "Play the Papillon lighting simulation",
+        "alt": "Moonlit wings cross the OLED between two illuminated fan banks."
+      },
+      "hero": {
+        "format": "Original score · Curve edition",
+        "lines": [
+          "Two butterflies trade places in the light.",
+          "Follow their shadows around the bend."
+        ]
+      },
+      "pack": "Papillon-HS2.tar.gz",
+      "installer": "Install-Papillon.sh",
+      "soundtrack": "Papillon-score.flac"
+    }
+  ]
+}

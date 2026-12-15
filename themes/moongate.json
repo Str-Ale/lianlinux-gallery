@@ -1,0 +1,38 @@
+{
+  "order": 5,
+  "repo": "lianlinux-gallery",
+  "tag": "moongate-1",
+  "seconds": 48,
+  "cards": [
+    {
+      "title": "Moongate",
+      "description": "Two butterfly koi circle a mountain moon. At the turn, a golden tail flicks over the rail.",
+      "alt": "A gold koi and a pale blue koi circle the moon.",
+      "playLabel": "Play Moongate with sound",
+      "preview": {
+        "id": "moongate",
+        "file": "Moongate.mp4",
+        "caption": "Original score",
+        "label": "Full film"
+      },
+      "lighting": {
+        "id": "moongate-rgb",
+        "file": "Moongate-Stage.mp4",
+        "caption": "Curve and lighting simulation · Sound",
+        "label": "Lighting video",
+        "playLabel": "Play the Moongate lighting simulation",
+        "alt": "The ring picks up the colors of two passing koi."
+      },
+      "hero": {
+        "format": "Original score · Curve edition",
+        "lines": [
+          "Two koi circle a mountain moon.",
+          "Look for the tail that slips over the rail."
+        ]
+      },
+      "pack": "Moongate-HS2.tar.gz",
+      "installer": "Install-Moongate.sh",
+      "soundtrack": "Moongate-score.flac"
+    }
+  ]
+}

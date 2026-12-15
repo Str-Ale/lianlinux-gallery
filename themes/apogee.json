@@ -1,0 +1,38 @@
+{
+  "order": 3,
+  "repo": "lianlinux-gallery",
+  "tag": "apogee-1",
+  "seconds": 48,
+  "cards": [
+    {
+      "title": "Apogee",
+      "description": "A freighter slips behind the corner of an orbital station. Its engine light keeps moving across the floor.",
+      "alt": "A fiery accretion disk and a violet planet seen through two station windows.",
+      "playLabel": "Play Apogee with sound",
+      "preview": {
+        "id": "apogee",
+        "file": "Apogee.mp4",
+        "caption": "Original score",
+        "label": "Full film"
+      },
+      "lighting": {
+        "id": "apogee-rgb",
+        "file": "Apogee-Stage.mp4",
+        "caption": "Curve and lighting simulation · Sound",
+        "label": "Lighting video",
+        "playLabel": "Play the Apogee lighting simulation",
+        "alt": "A freighter crosses the blue planet on the simulated Curve."
+      },
+      "hero": {
+        "format": "Original score · Curve edition",
+        "lines": [
+          "Take the window seat above the docks.",
+          "Count the ships between two worlds."
+        ]
+      },
+      "pack": "Apogee-HS2.tar.gz",
+      "installer": "Install-Apogee.sh",
+      "soundtrack": "Apogee-score.flac"
+    }
+  ]
+}

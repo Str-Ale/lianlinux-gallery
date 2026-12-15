@@ -2,7 +2,11 @@
 
 [Open the gallery](https://lianlinux.ezpztool.ch/) · [Install the software](https://github.com/Str-Ale/lian-li-linux/blob/main/docs/hs2-oled-curve.md#installing-the-fork) · [Media terms](MEDIA-TERMS.md)
 
-[![Inkfall, HOST Edge, Undertow and Rime on the curved OLED](site/media/inkfall-collection.jpg)](https://lianlinux.ezpztool.ch/#inkfall)
+[![Six films on simulated OLED Curve setups with synchronized fans](site/media/curve-collection.jpg)](https://lianlinux.ezpztool.ch/#curve)
+
+**Around the bend** · [Omen](https://lianlinux.ezpztool.ch/#omen) · [Pelagia](https://lianlinux.ezpztool.ch/#pelagia) · [Apogee](https://lianlinux.ezpztool.ch/#apogee) · [Papillon](https://lianlinux.ezpztool.ch/#papillon) · [Moongate](https://lianlinux.ezpztool.ch/#moongate) · [Slipwake](https://lianlinux.ezpztool.ch/#slipwake)
+
+Choose **Lighting preview** to see each film on the Curve. The [six releases](https://github.com/Str-Ale/lianlinux-gallery/releases) include the silent 48-second panel loops, matching installers, optional lighting, films with sound, lossless scores, wallpapers and checksums.
 
 Original films, soundtracks and synchronized lighting for the HydroShift II OLED Curve. Choose a film in the gallery to watch the web preview. Theme packs, installers and full-quality downloads live on GitHub Releases. The panel plays silently. Gauge and lighting previews are simulations. Some films contain flashes.
 
@@ -24,7 +28,7 @@ The build replaces the generated `dist/` directory. It renders the cards, carous
 1. Prepare the release and its credits. Keep the original media terms with the files before generating checksums. Never commit private masters, local captures or credentials.
 2. Copy [counterflow.json](themes/counterflow.json) to a new file in `themes/`. Give it a unique lowercase name with hyphens. Set `repo` to `lianlinux-gallery` for new releases here. Use the GitHub release tag, exact asset names, duration in seconds, and a numeric display order. Set `flashes` if needed.
 3. Give each preview a unique ID. Use `-rgb` only for lighting previews. Put its poster at `site/media/<id>.webp` and its optimized H.264 preview in R2 under `media/<id>.mp4`. Keep the downloadable originals on GitHub.
-4. See [scarlet.json](themes/scarlet.json) for hero scenes, a second preview, lighting and a score, or [inkfall.json](themes/inkfall.json) for a collection. Each additional hero still needs a matching WebP. The first hero by catalog order opens the gallery.
+4. See [omen.json](themes/omen.json) for a standalone pack with an installer and soundtrack. These cards appear in Around the bend. See [scarlet.json](themes/scarlet.json) for hero scenes, a second preview, lighting and a score, or [inkfall.json](themes/inkfall.json) for a collection. Each additional hero still needs a matching WebP. The first hero by catalog order opens the gallery.
 5. Build, test and check the preview deployment before publishing. Confirm that the release links and media permissions are correct.
 
 ## Cloudflare Pages
@@ -52,4 +56,4 @@ Run the same check against the Pages URL first. It verifies the deployed CSS and
 
 The [MIT license](LICENSE) covers the gallery code. [Media terms](MEDIA-TERMS.md) cover the original artwork, previews, films and music unless separately licensed. Counterflow and editable lighting tracks remain MIT-licensed. Third-party materials retain their own licenses.
 
-The fork’s maintainer worked with OpenAI Codex on the gallery and the original films, and with Claude on Counterflow. The Lian Li Linux project icon and upstream software are credited to [sgtaziz and contributors](https://github.com/sgtaziz/lian-li-linux). This independent gallery is unaffiliated with Lian Li or the upstream project.
+The fork’s maintainer worked with OpenAI Codex on the gallery and the original films, and with Claude on Counterflow. The Lian Li Linux project icon and upstream software are credited to [sgtaziz and contributors](https://github.com/sgtaziz/lian-li-linux). Omen features a fan interpretation of the Horde mark from Warcraft. This independent gallery is unaffiliated with Lian Li, Blizzard Entertainment or the upstream project.
