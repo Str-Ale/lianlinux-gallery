@@ -1,0 +1,47 @@
+{
+  "order": 20,
+  "repo": "lian-li-linux",
+  "tag": "scarlet-oath-1",
+  "seconds": 50,
+  "flashes": true,
+  "includesTracks": true,
+  "cards": [
+    {
+      "title": "Scarlet Oath",
+      "spec": "2D animation",
+      "description": "Follow a paper crane through a city of rain and lanterns. Choose live gauges or Cinema.",
+      "alt": "The golden crane glows on a gloved hand beneath the moon.",
+      "playLabel": "Play Scarlet Oath with sound",
+      "preview": {
+        "id": "scarlet", "file": "Scarlet-Oath.mp4",
+        "caption": "Original score and storm sounds", "label": "Full film"
+      },
+      "alternate": {
+        "id": "scarlet-panel", "file": "Scarlet-Oath-panel.mp4",
+        "caption": "Simulated readings · Silent", "label": "Panel preview", "action": "Preview with gauges"
+      },
+      "lighting": {
+        "id": "scarlet-rgb", "file": "Scarlet-Oath-Lighting.mp4",
+        "caption": "RGB simulation · Sound", "label": "RGB video",
+        "playLabel": "Play the Scarlet Oath RGB simulation",
+        "alt": "A red and blue split across two banks of fans and the OLED ring."
+      },
+      "hero": {
+        "format": "Original score",
+        "lines": ["A gold paper crane lands on his glove.", "When it takes flight, the city turns red."],
+        "scenes": [
+          {"id": "oath", "title": "Two skies", "alt": "A white-haired hero opens his scarlet eyes above a moonlit city."},
+          {"id": "moon", "title": "Moonlight", "alt": "A white-haired figure watches the city under a full moon."},
+          {"id": "crane", "title": "Golden crane", "alt": "A gold paper crane lands on a gloved hand."},
+          {"id": "ember", "title": "Lanterns", "alt": "Lanterns float above a city under a red eclipse."}
+        ]
+      },
+      "download": {"label": "Film, themes & lighting"},
+      "score": {
+        "description": "Listen to the instrumental track or hear the storm roll in with the film.",
+        "file": "Scarlet-Oath-score.flac",
+        "filmLabel": "Film · 50 fps"
+      }
+    }
+  ]
+}

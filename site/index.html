@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <title>OLED themes and RGB lighting · Lian Li Linux</title>
+  <meta name="description" content="Watch Inkfall, HOST Edge, Undertow and Rime. Preview the lighting and get original HydroShift II OLED Curve themes for Linux.">
+  <meta property="og:title" content="OLED themes · Lian Li Linux">
+  <meta property="og:description" content="Explore original OLED films, soundtracks and synchronized lighting for the HydroShift II OLED Curve.">
+  <meta property="og:image" content="https://lianlinux.ezpztool.ch/media/inkfall-collection.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Four monochrome OLED previews with flowing ink, black tendrils, silver ribbons and ice crystals.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="media/icon.webp">
+  <link rel="stylesheet" href="site.css?v={{css}}">
+  <script src="gallery.js?v={{js}}" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.86l13 8a1 1 0 0 1 0 1.72l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 6v15"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.7.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="media/icon.webp" alt="" width="42" height="42">Lian Li Linux</a>
+      <nav aria-label="Main">
+        <a href="#themes" aria-current="location">Themes</a>
+        <a href="#lighting">Lighting</a>
+        <a href="#install">Installation</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="github" href="https://github.com/Str-Ale/lian-li-linux"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero{{accent}}" aria-labelledby="feature">
+      <div class="sky"><img src="media/{{id}}.webp" width="1600" height="756" fetchpriority="high" alt="{{alt}}"></div>
+      <div class="wrap stage">
+        <div class="copy">
+          <p class="eyebrow">HydroShift II OLED Curve</p>
+          <h1 id="feature">{{heading}}</h1>
+          <p class="intro">{{lines}}</p>
+          <div class="buttons">
+            <a class="button hot" href="{{release}}"><svg aria-hidden="true"><use href="#download"/></svg>Get release</a>
+            <a class="button" href="media/{{play}}.mp4" data-play="{{play}}"><svg aria-hidden="true"><use href="#play"/></svg>Watch film</a>
+          </div>
+          <p class="format">{{format}}</p>
+        </div>
+        <div class="scenes" aria-label="Film stills" role="group" hidden>
+          <span class="scene-name" aria-live="polite">{{title}}</span>
+          <div class="markers"></div>
+          <button type="button" aria-label="Previous scene"><svg aria-hidden="true"><use href="#next"/></svg></button>
+          <button type="button" aria-label="Next scene"><svg aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap library" id="themes" aria-labelledby="library-title">
+{{library}}
+    </section>
+    <section id="install" class="wrap split">
+      <div>
+        <p class="eyebrow">Installation</p><h2>Get started</h2>
+        <p>This experimental fork adds 3D themes to the HydroShift II OLED Curve. Read the <a href="https://github.com/Str-Ale/lian-li-linux/blob/main/DISCLAIMER.md">disclaimer</a> before using it.</p>
+        <p>Inkfall and both HOST framings were viewed on one OLED Curve. Rime and Undertow passed offline checks.</p>
+        <p>Scarlet Oath Cinema ran on one OLED Curve with two wired SL-Infinity fan banks. The live-gauge edition and Sundiver lighting passed offline checks. Counterflow ran on one unit with an earlier build.</p>
+      </div>
+      <ol>
+        <li><h3>Install the fork</h3><p>Follow the <a href="https://github.com/Str-Ale/lian-li-linux/blob/main/docs/hs2-oled-curve.md#installing-the-fork">Linux installation guide</a>. Enable <strong>Use H.264</strong> for the OLED Curve on the Devices page.</p></li>
+        <li><h3>Choose a download</h3><p>For the <a href="https://github.com/Str-Ale/lian-li-linux/releases/tag/inkfall-1">Inkfall collection</a>, download a theme pack and its matching installer. Keep them together. Follow the release instructions for your service mode. See also <a href="https://github.com/Str-Ale/lian-li-linux/blob/main/docs/hs2-oled-curve.md#scarlet-oath">Scarlet Oath</a> (312 MiB), <a href="https://github.com/Str-Ale/lian-li-linux/blob/main/docs/hs2-oled-curve.md#sundiver">Sundiver</a> (622 MiB) or <a href="https://github.com/Str-Ale/lian-li-linux/blob/main/docs/hs2-oled-curve.md#counterflow">Counterflow</a> (30 MB).</p></li>
+        <li><h3>Pick a theme</h3><p>Open the LCD page, select <strong>3D theme</strong>, then <strong>Refresh</strong>. Choose a tile and <strong>Save all</strong>. The loop should start on the panel.</p></li>
+        <li><h3>Add lighting if you like</h3><p>Inkfall packs include lighting. Get <a href="https://github.com/Str-Ale/lian-li-linux/releases/tag/scarlet-oath-1">the lighting tracks</a> for Scarlet Oath and Sundiver. Follow the <a href="https://github.com/Str-Ale/lian-li-linux/tree/main/tools/hs2-theme-lighting">setup guide</a> to select devices and line up the colors with the screen.</p></li>
+      </ol>
+    </section>
+    <section id="about" class="wrap split">
+      <div><p class="eyebrow">About</p><h2>Behind the curve</h2></div>
+      <div>
+        <p>Inkfall mirrors flowing ink. HOST uses 3D strands that stretch and break at the curve. In Sundiver, each world moves inside the next gate before the ships cross it. The 3D scene is rendered in advance. During playback the Linux daemon updates a separate layer of live readings.</p>
+        <p>The fork also adds <a href="https://github.com/Str-Ale/lian-li-linux/blob/main/docs/hs2-oled-curve.md#screen-motors">screen motor control</a> and <a href="https://github.com/Str-Ale/lian-li-linux/blob/main/docs/hs2-oled-curve.md#hyprland-rotation-in-desktop-mode">Hyprland rotation</a>. The motors have no position feedback. Read the warnings before moving the screen.</p>
+        <details><summary>Credits and AI disclosure</summary><p>The maintainer worked with OpenAI Codex on the Inkfall collection, Scarlet Oath, Sundiver, the music, lighting and this gallery, and with Claude on Counterflow. Scarlet Oath uses original artwork made with OpenAI image generation. AI coding agents also helped develop the fork.</p></details>
+        <p>Thanks to <a href="https://github.com/sgtaziz/lian-li-linux">sgtaziz and the upstream contributors</a> for building Lian Li Linux.</p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><p>Independent fork. Unaffiliated with Lian Li or the upstream project.</p>
+    <div><a href="https://github.com/Str-Ale/lian-li-linux/blob/main/DISCLAIMER.md">Disclaimer</a><a href="https://github.com/Str-Ale/lian-li-linux/blob/main/LICENSE">Code (MIT)</a><a href="https://github.com/Str-Ale/lian-li-linux/blob/main/MEDIA-TERMS.md">Media terms</a><a href="{{release}}">Featured release</a><a href="https://github.com/Str-Ale/lianlinux-gallery">Gallery source</a><a href="https://github.com/Str-Ale/lianlinux-gallery/issues">Report a gallery problem</a></div>
+  </div></footer>
+  <dialog aria-labelledby="playing">
+    <div class="player-bar"><h2 id="playing"></h2><button type="button" aria-label="Close video" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <video controls playsinline preload="none" loop></video>
+    <div class="player-bar">
+      <p><span></span> · <a href="https://github.com/Str-Ale/lian-li-linux/blob/main/MEDIA-TERMS.md">Media terms</a></p>
+      <a class="get" href="{{download}}">Download <svg aria-hidden="true"><use href="#download"/></svg></a>
+    </div>
+  </dialog>
+</body>
+</html>

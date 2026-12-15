@@ -1,0 +1,101 @@
+{
+  "order": 10,
+  "repo": "lian-li-linux",
+  "tag": "inkfall-1",
+  "seconds": 48,
+  "collection": {
+    "title": "The Inkfall collection",
+    "intro": "Four monochrome films · 48 seconds each · Optional lighting included",
+    "extras": "installation steps, both HOST framings, four scores and 4K wallpapers"
+  },
+  "cards": [
+    {
+      "title": "Inkfall",
+      "description": "Six shapes emerge from the rain. Each one melts before you can name it.",
+      "alt": "White ink gathers into a winged mask in the rain.",
+      "playLabel": "Play Inkfall with sound",
+      "preview": {
+        "id": "inkfall", "file": "Inkfall.mp4",
+        "caption": "Original score", "label": "Full film"
+      },
+      "lighting": {
+        "id": "inkfall-rgb", "file": "Inkfall-Stage.mp4",
+        "caption": "Lighting simulation", "label": "Lighting video"
+      },
+      "hero": {
+        "mono": true,
+        "format": "Original score · Monochrome",
+        "lines": ["Six masks gather in the rain.", "Watch them melt back into the glass."]
+      },
+      "pack": "Inkfall-HS2.tar.gz",
+      "installer": "Install-Inkfall.sh"
+    },
+    {
+      "title": "HOST Edge",
+      "description": "Liquid strands pull apart at the bend. The original HOST moves the core 96 pixels to the left.",
+      "alt": "Two black tendrils draw together around a silver core.",
+      "playLabel": "Play HOST Edge with sound",
+      "preview": {
+        "id": "host-edge", "file": "HOST-Edge.mp4",
+        "caption": "Original score", "label": "Full film"
+      },
+      "lighting": {
+        "id": "host-edge-rgb", "file": "HOST-Edge-Stage.mp4",
+        "caption": "Lighting simulation", "label": "Lighting video"
+      },
+      "alternate": {
+        "id": "host", "file": "HOST.mp4", "title": "HOST",
+        "caption": "Original score", "label": "Full film", "action": "Watch original HOST"
+      },
+      "hero": {
+        "mono": true,
+        "format": "Original score · Monochrome",
+        "lines": ["Black tendrils stretch across the curve.", "Something stirs in the gap."]
+      },
+      "pack": "HOST-Edge-HS2.tar.gz",
+      "installer": "Install-HOST-Edge.sh"
+    },
+    {
+      "title": "Undertow",
+      "description": "The rain falls. Silver ink climbs through it, twisting into ribbons as it rises.",
+      "alt": "A symmetrical silver figure rises through falling rain.",
+      "playLabel": "Play Undertow with sound",
+      "preview": {
+        "id": "undertow", "file": "Undertow.mp4",
+        "caption": "Original score", "label": "Full film"
+      },
+      "lighting": {
+        "id": "undertow-rgb", "file": "Undertow-Stage.mp4",
+        "caption": "Lighting simulation", "label": "Lighting video"
+      },
+      "hero": {
+        "mono": true,
+        "format": "Original score · Monochrome",
+        "lines": ["Silver ink rises against the rain.", "Each shape unravels into threads."]
+      },
+      "pack": "Undertow-HS2.tar.gz",
+      "installer": "Install-Undertow.sh"
+    },
+    {
+      "title": "Rime",
+      "description": "A point of light branches into ice feathers. The tips catch the light just before they thaw.",
+      "alt": "Fine ice crystals branch into white feathers on a dark pane.",
+      "playLabel": "Play Rime with sound",
+      "preview": {
+        "id": "rime", "file": "Rime.mp4",
+        "caption": "Original score", "label": "Full film"
+      },
+      "lighting": {
+        "id": "rime-rgb", "file": "Rime-Stage.mp4",
+        "caption": "Lighting simulation", "label": "Lighting video"
+      },
+      "hero": {
+        "mono": true,
+        "format": "Original score · Monochrome",
+        "lines": ["Frost spreads across the glass.", "Feathers of ice catch the light."]
+      },
+      "pack": "Rime-HS2.tar.gz",
+      "installer": "Install-Rime.sh"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+dist/
+.wrangler/
+node_modules/
+.env*
+.dev.vars*
+.DS_Store
+*.mp4
+*.h264
+*.mkv
+*.mov
+*.MOV
+*.flac
+*.wav
+*.blend*
+*.zip
+*.tar.*
+*.log

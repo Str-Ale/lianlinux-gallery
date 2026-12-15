@@ -1,0 +1,48 @@
+{
+  "order": 30,
+  "repo": "lian-li-linux",
+  "tag": "sundiver-1",
+  "seconds": 100,
+  "flashes": true,
+  "cards": [
+    {
+      "title": "Sundiver",
+      "spec": "Live gauges",
+      "description": "Fly through four worlds with two live readings. Cinema gives the whole screen to the flight.",
+      "alt": "A formation flies through a green portal, framed by two live gauge positions.",
+      "playLabel": "Play the Sundiver panel preview",
+      "preview": {
+        "id": "sundiver", "file": "Sundiver-panel.mp4",
+        "caption": "Simulated sensor readings · Silent", "label": "Panel preview"
+      },
+      "alternate": {
+        "id": "cinema", "file": "Sundiver.mp4", "title": "Sundiver Cinema",
+        "caption": "Original score and flight sounds", "label": "Full film", "action": "Watch Cinema with sound"
+      },
+      "lighting": {
+        "id": "sundiver-rgb", "file": "Sundiver-Lighting.mp4",
+        "caption": "RGB simulation · Sound", "label": "RGB video",
+        "playLabel": "Play the Sundiver RGB simulation",
+        "alt": "An icy blue flight reflected in the fans and the OLED ring.",
+        "release": "scarlet-oath-1"
+      },
+      "hero": {
+        "play": "cinema",
+        "format": "Original score",
+        "lines": ["Four worlds in one seamless 100-second flight.", "Choose live gauges or an uninterrupted view."],
+        "scenes": [
+          {"id": "eclipse", "title": "Eclipse", "alt": "Three ships streak past a moon eclipsing a blazing star."},
+          {"id": "drift", "title": "The drift", "alt": "A stream of glowing jellyfish floats through a violet nebula."},
+          {"id": "rings", "title": "Ringworld", "alt": "Three ships bank between asteroids in a gas giant’s rings."},
+          {"id": "ice", "title": "Ice ocean", "alt": "An aurora ripples over teal crystals rising from the sea."}
+        ]
+      },
+      "download": {"file": "Sundiver-HS2.tar.gz", "label": "Download both editions"},
+      "score": {
+        "description": "40 bars at 96 BPM. Hear the music on its own or watch the full flight with sound.",
+        "file": "Sundiver-score.flac",
+        "filmLabel": "Film · 50 fps"
+      }
+    }
+  ]
+}

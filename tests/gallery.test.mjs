@@ -1,0 +1,91 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+import { renderCatalog } from '../catalog.mjs'
+
+const dir = new URL('../dist/', import.meta.url)
+const read = name => readFileSync(new URL(name, dir), 'utf8')
+const { keys, scenes, movies } = renderCatalog()
+const routes = JSON.parse(read('_routes.json')).include
+const { default: worker } = await import('data:text/javascript;base64,' + Buffer.from(read('_worker.js')).toString('base64'))
+const first = routes[0]
+const metadata = { size: 10, etag: 'original', httpEtag: '"original"' }
+const source = new TextEncoder().encode('0123456789')
+const MEDIA = {
+  async head(key) {
+    assert.equal('/' + key, first)
+    return metadata
+  },
+  async get(key, { onlyIf, range }) {
+    assert.equal('/' + key, first)
+    assert.equal(onlyIf.etagMatches, metadata.etag)
+    const data = range ? source.slice(range.offset, range.offset + range.length) : source
+    return { ...metadata, body: new Response(data).body }
+  }
+}
+
+function fetchVideo(path, headers = {}, method = 'GET', env = { MEDIA }) {
+  return worker.fetch(new Request('https://example.org' + path, { headers, method }), env)
+}
+
+test('gallery cards, posters, links and routed videos agree', async () => {
+  const html = read('index.html')
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1])
+  assert.equal(new Set(ids).size, ids.length)
+  assert(!html.includes('{{'))
+  for (const [, hash] of html.matchAll(/href="#([\w-]+)"/g)) assert(ids.includes(hash), hash)
+  assert.deepEqual(routes, keys.map(id => '/media/' + id + '.mp4').sort())
+  for (const { id, play } of scenes) {
+    assert(existsSync(new URL('media/' + id + '.webp', dir)))
+    assert(keys.includes(play))
+  }
+  for (const id of keys) {
+    const route = '/media/' + id + '.mp4'
+    assert(html.includes('href="' + route.slice(1) + '" data-play="' + id + '"'))
+    assert(existsSync(new URL('media/' + id + '.webp', dir)))
+    assert(!existsSync(new URL(route.slice(1), dir)))
+    assert.match(movies[id][2], /^https:\/\/github\.com\/Str-Ale\/(lian-li-linux|lianlinux-gallery)\/releases\/download\//)
+    const bucket = {head: async key => '/' + key === route ? metadata : null}
+    const response = await fetchVideo(route + '?v=1', {}, 'HEAD', { MEDIA: bucket })
+    assert.equal(response.status, 200)
+    assert.equal(response.headers.get('content-type'), 'video/mp4')
+    assert.equal(response.headers.get('content-length'), '10')
+    assert.equal(response.body, null)
+  }
+})
+
+test('only the catalog can read the bucket, and failures do not get cached', async () => {
+  let reads = 0
+  const bucket = {head: async () => { reads++; return null }}
+  const env = { MEDIA: bucket, ASSETS: {fetch: () => new Response('page')} }
+  assert.equal((await fetchVideo('/media/unlisted.mp4', {}, 'GET', env)).status, 404)
+  assert.equal((await fetchVideo(first, {}, 'PUT', env)).status, 405)
+  assert.equal(await (await fetchVideo('/', {}, 'GET', env)).text(), 'page')
+  assert.equal(reads, 0)
+  assert.equal((await fetchVideo(first, {}, 'GET', env)).status, 404)
+  for (const binding of [{}, { MEDIA: { ...MEDIA, get: async () => metadata } }]) {
+    const result = await fetchVideo(first, {}, 'GET', binding)
+    assert.equal(result.status, 503)
+    assert.equal(result.headers.get('cache-control'), 'no-store')
+  }
+})
+
+test('seeking returns actual requested bytes and honors validators', async () => {
+  for (const [range, expected, bounds] of [
+    ['0-1', '01', '0-1'], ['4-', '456789', '4-9'], ['-3', '789', '7-9'], ['8-50', '89', '8-9']
+  ]) {
+    const response = await fetchVideo(first, {Range: 'bytes=' + range, 'If-Range': metadata.httpEtag})
+    assert.equal(response.status, 206)
+    assert.equal(response.headers.get('content-range'), 'bytes ' + bounds + '/10')
+    assert.equal(await response.text(), expected)
+  }
+  const stale = await fetchVideo(first, {Range: 'bytes=1-4', 'If-Range': '"old"'})
+  assert.equal(stale.status, 200)
+  assert.equal(await stale.text(), '0123456789')
+  assert.equal((await fetchVideo(first, {'If-None-Match': metadata.httpEtag})).status, 304)
+  for (const range of ['10-', '5-2', '-0', '0-1,8-9']) {
+    const response = await fetchVideo(first, {Range: 'bytes=' + range})
+    assert.equal(response.status, 416)
+    assert.equal(response.headers.get('content-range'), 'bytes */10')
+  }
+})

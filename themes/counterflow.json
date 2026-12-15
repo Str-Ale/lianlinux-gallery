@@ -1,0 +1,20 @@
+{
+  "order": 40,
+  "repo": "lian-li-linux",
+  "tag": "counterflow-1",
+  "seconds": 24,
+  "cards": [
+    {
+      "title": "Counterflow",
+      "spec": "Live gauges",
+      "description": "Follow two currents through a turning cube. Hot and cold coolant pass each other without mixing.",
+      "alt": "Amber and cyan coolant flow through a rotating lattice cube between gauges.",
+      "playLabel": "Play the Counterflow panel preview",
+      "preview": {
+        "id": "counterflow", "file": "counterflow-1.tar.gz",
+        "caption": "Simulated sensor readings · Silent", "label": "Theme"
+      },
+      "download": {"file": "counterflow-1.tar.gz", "label": "Download Counterflow"}
+    }
+  ]
+}
