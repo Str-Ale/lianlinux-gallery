@@ -10,7 +10,7 @@ const escape = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 const text = path => readFileSync(base + path, 'utf8')
 const { library, scenes, movies, keys } = renderCatalog()
 const first = scenes[0]
-if (!first || !keys.length || keys.length > 100) throw Error('Expected a featured scene and 1–100 video routes')
+if (!first || !keys.length || keys.length > 99) throw Error('Expected a featured scene and 1–99 video routes plus the homepage')
 
 const images = new Set(['icon.webp', 'inkfall-collection.jpg', 'curve-collection.jpg', 'yurei-share.jpg'])
 for (const id of [...keys, ...scenes.map(scene => scene.id)]) {
@@ -38,11 +38,12 @@ const page = text('site/index.html').replace(/\{\{(\w+)\}\}/g, (_, key) => {
   return fields[key]
 })
 const paths = keys.map(id => '/media/' + id + '.mp4').sort()
+const routes = ['/', ...paths]
 const worker = 'const PREVIEW_PATHS = ' + JSON.stringify(paths) + '\n' + text('worker.js')
 const assets = new Map([
   ['index.html', page], ['gallery.js', script], ['site.css', css],
   ['404.html', text('site/404.html')], ['_headers', text('site/_headers')],
-  ['_worker.js', worker], ['_routes.json', JSON.stringify({version: 1, include: paths, exclude: []}, null, 2) + '\n']
+  ['_worker.js', worker], ['_routes.json', JSON.stringify({version: 1, include: routes, exclude: []}, null, 2) + '\n']
 ])
 const media = base + 'site/media'
 if (!lstatSync(media).isDirectory()) throw Error('Expected a media directory')

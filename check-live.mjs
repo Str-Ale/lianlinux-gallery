@@ -6,7 +6,7 @@ const site = new URL(process.argv[2])
 assert(site.protocol === 'https:' && site.pathname === '/' && !site.username && !site.password && !site.search && !site.hash,
   'Provide an HTTPS origin such as https://project.pages.dev')
 const read = file => readFileSync(new URL('./dist/' + file, import.meta.url), 'utf8')
-const routes = JSON.parse(read('_routes.json')).include
+const routes = JSON.parse(read('_routes.json')).include.filter(path => path.endsWith('.mp4'))
 async function request(path, headers = {}) {
   const url = new URL(path, site)
   assert.equal(url.origin, site.origin)
@@ -17,6 +17,15 @@ async function request(path, headers = {}) {
 const page = await request('/')
 assert.equal(page.status, 200)
 const html = await page.text()
+const ads = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4460389210146364'
+assert.equal(html.split(ads).length, 2, 'Expected one AdSense loader')
+const nonce = page.headers.get('content-security-policy')?.match(/'nonce-([A-Za-z0-9+/]{24})'/)?.[1]
+assert(nonce && html.includes(`<script nonce="${nonce}" async src="${ads}" crossorigin="anonymous"></script>`),
+  'AdSense loader is missing its matching nonce')
+assert(html.includes(`<script nonce="${nonce}" src="gallery.js?`), 'Gallery player is missing its matching nonce')
+const missing = await request('/gallery-missing-page')
+assert.equal(missing.status, 404)
+assert(!(await missing.text()).includes('adsbygoogle.js'), 'Unexpected ads on the 404')
 for (const file of ['site.css','gallery.js']) {
   const ref = read('index.html').split('"' + file + '?v=')[1].split('"')[0]
   assert.match(ref, /^[a-f0-9]{12}$/)

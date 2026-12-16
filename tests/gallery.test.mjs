@@ -8,7 +8,7 @@ const read = name => readFileSync(new URL(name, dir), 'utf8')
 const { keys, scenes, movies } = renderCatalog()
 const routes = JSON.parse(read('_routes.json')).include
 const { default: worker } = await import('data:text/javascript;base64,' + Buffer.from(read('_worker.js')).toString('base64'))
-const first = routes[0]
+const first = routes.find(path => path.endsWith('.mp4'))
 const metadata = { size: 10, etag: 'original', httpEtag: '"original"' }
 const source = new TextEncoder().encode('0123456789')
 const MEDIA = {
@@ -34,7 +34,7 @@ test('gallery cards, posters, links and routed videos agree', async () => {
   assert.equal(new Set(ids).size, ids.length)
   assert(!html.includes('{{'))
   for (const [, hash] of html.matchAll(/href="#([\w-]+)"/g)) assert(ids.includes(hash), hash)
-  assert.deepEqual(routes, keys.map(id => '/media/' + id + '.mp4').sort())
+  assert.deepEqual(routes, ['/', ...keys.map(id => '/media/' + id + '.mp4').sort()])
   for (const { id, play } of scenes) {
     assert(existsSync(new URL('media/' + id + '.webp', dir)))
     assert(keys.includes(play))
@@ -52,6 +52,42 @@ test('gallery cards, posters, links and routed videos agree', async () => {
     assert.equal(response.headers.get('content-length'), '10')
     assert.equal(response.body, null)
   }
+})
+
+test('the gallery loads AdSense once with fresh script nonces and keeps error pages ad-free', async () => {
+  const ads = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4460389210146364'
+  const env = { ASSETS: {
+    fetch(req) {
+      for (const key of ['If-None-Match', 'Range']) assert(!req.headers.has(key))
+      const ok = new URL(req.url).pathname === '/'
+      const body = req.method === 'HEAD' ? null : read(ok ? 'index.html' : '404.html')
+      return new Response(body, { status: ok ? 200 : 404, headers: {
+        'Content-Type': 'text/html; charset=utf-8', 'ETag': '"static"', 'Content-Security-Policy': "default-src 'self'"
+      } })
+    }
+  } }
+  const seen = new Set()
+  for (const method of ['GET', 'GET', 'HEAD']) {
+    const response = await fetchVideo('/?view=film', {'If-None-Match': '"static"', Range: 'bytes=0-100'}, method, env)
+    assert.equal(response.status, 200)
+    const csp = response.headers.get('content-security-policy')
+    const nonce = csp.match(/script-src 'nonce-([A-Za-z0-9+/]{24})' 'strict-dynamic'/)?.[1]
+    assert(nonce && !seen.has(nonce))
+    seen.add(nonce)
+    assert.match(csp, /frame-ancestors 'none'/)
+    assert.match(response.headers.get('cache-control'), /no-store/)
+    assert(!response.headers.has('etag'))
+    if (method === 'HEAD') { assert.equal(response.body, null); continue }
+    const html = await response.text()
+    const head = html.split('</head>')[0]
+    assert.equal(html.split(ads).length, 2)
+    assert(head.includes(`<script nonce="${nonce}" async src="${ads}" crossorigin="anonymous"></script>`))
+    assert(head.includes(`<script nonce="${nonce}" src="gallery.js?`))
+    assert(!html.includes('data-csp-nonce'))
+  }
+  const missing = await fetchVideo('/missing', {}, 'GET', env)
+  assert.equal(missing.status, 404)
+  assert(!(await missing.text()).includes('adsbygoogle.js'))
 })
 
 test('Around the bend cards link to the correct gallery releases and files', () => {

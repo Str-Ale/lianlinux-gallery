@@ -1,5 +1,31 @@
 const previews = new Set(PREVIEW_PATHS)
 
+async function galleryPage(request, assets) {
+  // Each HTML response needs a fresh nonce, including after a conditional request.
+  const incoming = new Headers(request.headers)
+  for (const key of ['If-None-Match', 'If-Modified-Since', 'Range', 'If-Range']) incoming.delete(key)
+  const page = await assets.fetch(new Request(request, { headers: incoming }))
+  if (page.status !== 200 || !page.headers.get('Content-Type')?.startsWith('text/html')) return page
+
+  const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(18))))
+  const adHosts = 'https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com'
+  const headers = new Headers(page.headers)
+  for (const key of ['ETag', 'Last-Modified', 'Content-Length', 'Content-Encoding', 'Accept-Ranges']) headers.delete(key)
+  headers.set('Cache-Control', 'private, no-store')
+  headers.set('Content-Security-Policy', [
+    "default-src 'self'", "object-src 'none'", "frame-ancestors 'none'", "base-uri 'none'", "form-action 'none'",
+    `script-src 'nonce-${nonce}' 'strict-dynamic' 'self' https://pagead2.googlesyndication.com`,
+    `connect-src 'self' ${adHosts}`, `frame-src 'self' ${adHosts}`, `img-src 'self' data: ${adHosts}`,
+    "style-src 'self' 'unsafe-inline'"
+  ].join('; '))
+  headers.set('Referrer-Policy', 'no-referrer')
+  headers.set('X-Content-Type-Options', 'nosniff')
+  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+  const html = request.method === 'HEAD' ? null
+    : (await page.text()).replaceAll('<script data-csp-nonce ', `<script nonce="${nonce}" `)
+  return new Response(html, { headers })
+}
+
 function byteRange(value, size) {
   const match = /^bytes=(\d*)-(\d*)$/i.exec(value.trim())
   if (!match || (!match[1] && !match[2])) return null
@@ -52,6 +78,7 @@ async function streamPreview(request, bucket, key) {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url)
+    if (pathname === '/' && ['GET', 'HEAD'].includes(request.method)) return galleryPage(request, env.ASSETS)
     if (!previews.has(pathname)) {
       if (pathname.endsWith('.mp4')) return error(404)
       return env.ASSETS.fetch(request)
