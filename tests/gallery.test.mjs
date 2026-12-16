@@ -112,6 +112,28 @@ test('Around the bend cards link to the correct gallery releases and files', () 
   assert(!/Private-Master|-source\.tar\.gz|-View\.html/.test(html))
 })
 
+test('car editions distinguish installable packs from the standalone RX-7 stream', () => {
+  const html = read('index.html')
+  for (const [id, name] of [['hanami', 'Hanami'], ['yurei-fit', 'Yurei-Fit'], ['hanami-rx7', 'Hanami-RX7']]) {
+    const start = html.indexOf(`<article id="${id}">`)
+    assert(start >= 0)
+    const card = html.slice(start, html.indexOf('</article>', start))
+    const prefix = `https://github.com/Str-Ale/lianlinux-gallery/releases/download/${id}-1/`
+    assert(card.includes(`/releases/tag/${id}-1"`))
+    if (id === 'hanami-rx7') {
+      assert.equal(movies[id][2], prefix + 'Hanami-RX7.h264')
+      assert(card.includes(movies[id][2]))
+      assert(!card.includes('Installer') && !card.includes('Lighting preview'))
+    } else {
+      assert.equal(movies[id][2], prefix + name + '-Desktop-4K.mp4')
+      assert.equal(movies[id + '-rgb'][2], prefix + name + '-Stage.mp4')
+      assert(card.includes(prefix + name + '-HS2.tar.gz'))
+      assert(card.includes(prefix + 'Install-' + name + '.sh'))
+    }
+  }
+  assert(html.includes('Blue3D') && html.includes('Dogan Ulus') && html.includes('danok98'))
+})
+
 test('Yūrei has two silent previews, matched downloads and vehicle credit', () => {
   const html = read('index.html')
   const prefix = 'https://github.com/Str-Ale/lianlinux-gallery/releases/'

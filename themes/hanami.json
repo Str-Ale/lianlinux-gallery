@@ -1,0 +1,37 @@
+{
+  "order": -3,
+  "repo": "lianlinux-gallery",
+  "tag": "hanami-1",
+  "seconds": 48,
+  "cards": [
+    {
+      "title": "Hanami",
+      "description": "Watch four gusts carry cherry petals across the headlights of a parked Skyline R32. The paving reflects the lanterns behind it.",
+      "alt": "A graphite Skyline R32 beneath cherry blossoms and a moonlit pagoda.",
+      "playLabel": "Play Hanami without sound",
+      "preview": {
+        "id": "hanami",
+        "file": "Hanami-Desktop-4K.mp4",
+        "caption": "Silent",
+        "label": "4K loop"
+      },
+      "lighting": {
+        "id": "hanami-rgb",
+        "file": "Hanami-Stage.mp4",
+        "caption": "Curve and lighting simulation · Silent",
+        "label": "Lighting video",
+        "playLabel": "Play the Hanami lighting simulation",
+        "alt": "Hanami on a simulated Curve with matching fan lighting."
+      },
+      "hero": {
+        "format": "Silent · Curve edition",
+        "lines": [
+          "A Skyline waits under the cherry trees.",
+          "Petals drift through the headlights."
+        ]
+      },
+      "pack": "Hanami-HS2.tar.gz",
+      "installer": "Install-Hanami.sh"
+    }
+  ]
+}

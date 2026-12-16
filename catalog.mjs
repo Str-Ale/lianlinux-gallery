@@ -77,11 +77,11 @@ function collectionCard(release, card) {
   <div class="detail">
     <h3>${name}</h3>
     <p>${html(card.description)}</p>
-    <div class="options">${options.join('\n')}</div>
-    <div class="theme-files">
+    ${options.length ? `<div class="options">${options.join('\n')}</div>` : ''}
+    ${card.raw ? `<a class="get" href="${release.download(preview.file)}">${icon('download')}Raw H.264</a>` : `<div class="theme-files">
       <a class="get" href="${release.download(card.pack)}" aria-label="Download ${html(title)} theme pack">${icon('download')}Theme pack</a>
       <a class="get" href="${release.download(card.installer)}" aria-label="Download ${html(title)} installer">Installer</a>
-    </div>
+    </div>`}
   </div>
 </article>`
 }
@@ -179,7 +179,7 @@ export function renderCatalog() {
       if (release.flashes) flashes.push(html(card.title))
       if (card.score) scores.push(music(release, card, movies[play][2]))
       if (!release.collection) {
-        if (card.pack) curve.push(collectionCard(release, card))
+        if (card.pack || card.raw) curve.push(collectionCard(release, card))
         else cards.push(themeCard(release, card))
         if (card.lighting) {
           const { id } = card.lighting
@@ -203,7 +203,7 @@ export function renderCatalog() {
   <div class="cards curve">
     ${curve.join('\n')}
   </div>
-  <p class="note">Each 48-second loop includes optional lighting. Save the theme pack and installer together. Open a title for installation steps, wallpapers and the original film. <a href="https://github.com/Str-Ale/lianlinux-gallery/blob/main/MEDIA-TERMS.md">Media terms</a></p>
+  <p class="note">Save the theme pack and installer together for optional lighting. Hanami · RX-7 Edition is a raw video download without an installer. Open any title for its release notes and credits. <a href="https://github.com/Str-Ale/lianlinux-gallery/blob/main/MEDIA-TERMS.md">Media terms</a></p>
 </section>` : ''
   const library = `${showcase}
 ${collections.join('\n')}

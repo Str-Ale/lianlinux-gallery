@@ -1,0 +1,38 @@
+{
+  "order": -2,
+  "repo": "lianlinux-gallery",
+  "tag": "yurei-fit-1",
+  "seconds": 48,
+  "flashes": true,
+  "cards": [
+    {
+      "title": "Yūrei · Fit",
+      "description": "A darker cut of Yūrei with smaller wheels and revised suspension. The RX-7 disappears into smoke above Tokyo. Contains brief flashes.",
+      "alt": "A pearl Mazda RX-7 drifts through smoke and sparks at night.",
+      "playLabel": "Play Yūrei · Fit without sound (brief flashes)",
+      "preview": {
+        "id": "yurei-fit",
+        "file": "Yurei-Fit-Desktop-4K.mp4",
+        "caption": "Silent · Contains flashes",
+        "label": "4K loop"
+      },
+      "lighting": {
+        "id": "yurei-fit-rgb",
+        "file": "Yurei-Fit-Stage.mp4",
+        "caption": "Curve and lighting simulation · Silent · Contains flashes",
+        "label": "Lighting video",
+        "playLabel": "Play the Yūrei · Fit lighting simulation (brief flashes)",
+        "alt": "Yūrei · Fit on a simulated Curve with matching fan lighting."
+      },
+      "hero": {
+        "format": "Silent · Curve edition",
+        "lines": [
+          "Four bends above Tokyo.",
+          "Watch the taillights fade into smoke."
+        ]
+      },
+      "pack": "Yurei-Fit-HS2.tar.gz",
+      "installer": "Install-Yurei-Fit.sh"
+    }
+  ]
+}

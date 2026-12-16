@@ -1,0 +1,21 @@
+{
+  "order": -1,
+  "repo": "lianlinux-gallery",
+  "tag": "hanami-rx7-1",
+  "seconds": 48,
+  "cards": [
+    {
+      "title": "Hanami · RX-7 Edition",
+      "description": "The RX-7 takes the Skyline’s place in the same courtyard. This edition is a standalone portrait stream for direct OLED playback.",
+      "alt": "A Mazda RX-7 with bronze wheels on wet stone under pink blossoms.",
+      "playLabel": "Play Hanami · RX-7 Edition without sound",
+      "preview": {
+        "id": "hanami-rx7",
+        "file": "Hanami-RX7.h264",
+        "caption": "Unfolded panel · Silent",
+        "label": "Raw H.264"
+      },
+      "raw": true
+    }
+  ]
+}
