@@ -199,7 +199,7 @@ export function renderCatalog() {
     <h2 id="curve-title">Around the bend</h2>
     <a href="https://github.com/Str-Ale/lianlinux-gallery/releases">All releases ${icon('external')}</a>
   </div>
-  <p class="mono-intro">Select a film to watch with sound. Choose Lighting preview to see it on the curved panel with matching fans.</p>
+  <p class="mono-intro">Select a film to play it. Choose Lighting preview to see it on the curved panel with matching fans.</p>
   <div class="cards curve">
     ${curve.join('\n')}
   </div>

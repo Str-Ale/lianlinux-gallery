@@ -1,0 +1,38 @@
+{
+  "order": 0,
+  "repo": "lianlinux-gallery",
+  "tag": "yurei-1",
+  "seconds": 48,
+  "flashes": true,
+  "cards": [
+    {
+      "title": "Yūrei",
+      "description": "Four bends above Tokyo. Follow the RX-7 as the camera swings through the smoke and the taillights cross the curve. Silent loop with brief flashes.",
+      "alt": "A silver Mazda RX-7 slides across a dark mountain road, trailing sparks and smoke above the lights of Tokyo.",
+      "playLabel": "Play Yūrei, a silent film with brief flashes",
+      "preview": {
+        "id": "yurei",
+        "file": "Yurei-Desktop-4K.mp4",
+        "caption": "Silent · Contains flashes",
+        "label": "4K loop"
+      },
+      "lighting": {
+        "id": "yurei-rgb",
+        "file": "Yurei-Stage.mp4",
+        "caption": "Curve and lighting simulation · Silent · Contains flashes",
+        "label": "Lighting video",
+        "playLabel": "Play the silent Yūrei lighting preview with brief flashes",
+        "alt": "The RX-7 drifts to the right on a simulated Curve between two banks of dimly lit fans."
+      },
+      "hero": {
+        "format": "Silent · Curve edition",
+        "lines": [
+          "An RX-7 drifts above Tokyo.",
+          "Four red lights vanish into the smoke."
+        ]
+      },
+      "pack": "Yurei-HS2.tar.gz",
+      "installer": "Install-Yurei.sh"
+    }
+  ]
+}

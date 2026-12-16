@@ -71,6 +71,12 @@ h1 { font-size: clamp(86px, 7.6vw, 123px); letter-spacing: -.068em; line-height:
 .curve .detail p { margin-block: .65em 1.2em; }
 .curve .options { display: flex; gap: 8px 20px; flex-wrap: wrap; margin: auto 0 20px; }
 .curve .theme-files { margin-top: 0; }
+/* Use a wide lead card when one film would sit alone in either grid. */
+@media (min-width: 761px) {
+  .curve article:first-child:nth-last-child(6n + 1) { grid-column: 1 / -1; flex-direction: row; }
+  .curve article:first-child:nth-last-child(6n + 1) .poster { width: 54%; border-radius: 13px 0 0 13px; border-bottom: 0; }
+  .curve article:first-child:nth-last-child(6n + 1) .poster img { height: 100%; }
+}
 @media (min-width: 761px) and (max-width: 1050px) {
   .cards.curve { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }

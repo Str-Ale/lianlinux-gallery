@@ -76,6 +76,23 @@ test('Around the bend cards link to the correct gallery releases and files', () 
   assert(!/Private-Master|-source\.tar\.gz|-View\.html/.test(html))
 })
 
+test('Yūrei has two silent previews, matched downloads and vehicle credit', () => {
+  const html = read('index.html')
+  const prefix = 'https://github.com/Str-Ale/lianlinux-gallery/releases/'
+  const card = html.match(/<article id="yurei">[\s\S]*?<\/article>/)?.[0]
+  assert(card?.includes(prefix + 'tag/yurei-1'))
+  assert(!card.includes('.flac'))
+  for (const file of ['Yurei-HS2.tar.gz', 'Install-Yurei.sh']) {
+    assert(card.includes(prefix + 'download/yurei-1/' + file))
+  }
+  for (const [key, file] of [['yurei', 'Yurei-Desktop-4K.mp4'], ['yurei-rgb', 'Yurei-Stage.mp4']]) {
+    assert(card.includes('data-play="' + key + '"'))
+    assert.match(movies[key][1], /Silent · Contains flashes · 0:48/)
+    assert.equal(movies[key][2], prefix + 'download/yurei-1/' + file)
+  }
+  assert(html.includes('danok98') && html.includes('creativecommons.org/licenses/by/4.0/'))
+})
+
 test('only the catalog can read the bucket, and failures do not get cached', async () => {
   let reads = 0
   const bucket = {head: async () => { reads++; return null }}
